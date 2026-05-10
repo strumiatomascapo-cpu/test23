@@ -1,0 +1,17 @@
+services:
+
+  mastering-api:
+    build: ./backend
+    container_name: mastering-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+  mastering-frontend:
+    build: ./frontend
+    container_name: mastering-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - mastering-api
